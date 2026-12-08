@@ -48,6 +48,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   context = new CapturedContext();
   vi.stubGlobal('AudioContext', function () { return context; });
+  vi.stubGlobal('Audio', undefined);
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 

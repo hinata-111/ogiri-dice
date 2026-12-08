@@ -25,6 +25,18 @@ export class AudioEngine {
   private bar = 0;
   private nextBar = 0;
   private duckUntil = 0;
+  private tracks: Partial<Record<'menu' | 'board' | 'thinking', HTMLAudioElement>> = {};
+  private mediaEnabled = false;
+
+  private trackName() { return this.scene === 'menu' || this.scene === 'thinking' ? this.scene : 'board'; }
+  private startTrack() {
+    if (!this.mediaEnabled || this.hidden || this.preferences.muted || this.preferences.music <= 0) return;
+    const track = this.tracks[this.trackName()];
+    if (track?.paused) void track.play().catch(() => { this.mediaEnabled = false; this.stopTracks(); });
+  }
+  private stopTracks() {
+    for (const track of Object.values(this.tracks)) { track.pause(); track.currentTime = 0; }
+  }
 
   async unlock() {
     try {
@@ -35,37 +47,52 @@ export class AudioEngine {
         const limiter = this.context.createDynamicsCompressor();
         limiter.threshold.value = -12; limiter.knee.value = 14; limiter.ratio.value = 6;
         this.music.connect(limiter); this.effects.connect(limiter); limiter.connect(this.context.destination);
+        if (typeof Audio !== 'undefined') {
+          for (const scene of ['menu', 'board', 'thinking'] as const) {
+            const track = new Audio(`/audio/${scene}.wav`);
+            track.loop = true;
+            track.preload = 'none';
+            track.addEventListener('error', () => { this.mediaEnabled = false; this.stopTracks(); });
+            this.tracks[scene] = track;
+          }
+          this.mediaEnabled = true;
+        }
       }
       if (this.hidden) return;
       if (this.context.state === 'suspended') await this.context.resume();
       this.updateVolumes();
+      this.startTrack();
       if (!this.timer) { this.nextBar = this.context.currentTime + .06; this.schedule(); this.timer = setInterval(() => this.schedule(), 100); }
     } catch { /* Audio support must never prevent play. */ }
   }
   setPreferences(preferences: AudioPreferences) {
     this.preferences = preferences;
     this.updateVolumes();
-    if (preferences.muted) this.stopSources();
+    if (preferences.muted) { this.stopSources(); this.stopTracks(); }
+    else this.startTrack();
   }
   setScene(scene: MusicScene) {
     if (scene === this.scene) return;
-    const oldTrack = this.scene === 'menu' ? 'menu' : 'board';
+    const oldTrack = this.mediaEnabled ? this.trackName() : this.scene === 'menu' ? 'menu' : 'board';
     this.scene = scene;
     if (scene === 'menu') { this.stopSources('effects'); this.duckUntil = 0; }
-    if (oldTrack !== (scene === 'menu' ? 'menu' : 'board')) {
+    if (oldTrack !== (this.mediaEnabled ? this.trackName() : scene === 'menu' ? 'menu' : 'board')) {
+      this.stopTracks();
       this.stopSources('music'); this.bar = 0; this.nextBar = (this.context?.currentTime ?? 0) + .08;
     }
     this.updateVolumes();
+    this.startTrack();
   }
   setHidden(hidden: boolean) {
     this.hidden = hidden;
     if (hidden) {
+      this.stopTracks();
       this.stopSources(); clearInterval(this.timer); this.timer = undefined;
       void this.context?.suspend().catch(() => {});
     } else if (this.context) void this.unlock();
   }
   dispose() {
-    clearInterval(this.timer); this.timer = undefined; this.stopSources();
+    clearInterval(this.timer); this.timer = undefined; this.stopSources(); this.stopTracks(); this.tracks = {};
     void this.context?.close().catch(() => {}); this.context = null; this.samples.clear();
   }
   private updateVolumes() {
@@ -74,6 +101,7 @@ export class AudioEngine {
     const quiet = this.scene === 'thinking' ? .25 : this.scene === 'results' ? .45 : 1;
     const duck = ctx.currentTime < this.duckUntil ? .18 : 1;
     this.music.gain.setTargetAtTime(this.preferences.muted ? 0 : this.preferences.music * quiet * duck, ctx.currentTime, .08);
+    for (const track of Object.values(this.tracks)) track.volume = this.preferences.muted ? 0 : Math.min(1, this.preferences.music * quiet * duck);
     this.effects.gain.setTargetAtTime(this.preferences.muted ? 0 : this.preferences.effects, ctx.currentTime, .015);
   }
   private stopSources(bus?: 'music' | 'effects') {
@@ -129,7 +157,7 @@ export class AudioEngine {
     if (this.nextBar < ctx.currentTime) this.nextBar = ctx.currentTime + .04;
     if (this.nextBar > ctx.currentTime + .25) return;
     const track = this.scene === 'menu' ? 'menu' : 'board', beat = 60 / (track === 'menu' ? 116 : 104);
-    if (!this.preferences.muted && this.preferences.music > 0) {
+    if (!this.mediaEnabled && !this.preferences.muted && this.preferences.music > 0) {
       for (const [i,note] of musicBar(track, this.bar).entries()) {
         const touch = (i % 3) * .003;
         const softBoard = track === 'board';
