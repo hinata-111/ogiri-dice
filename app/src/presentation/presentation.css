@@ -371,3 +371,111 @@ input,select { border:1px solid #929b9b; border-radius:5px; background:#fffefa; 
 .shared-result-window .answer-topic .category { display:none; }
 .shared-result-window .shared-round-results li { padding:10px; }
 .shared-result-window .shared-round-results p { line-height:1.45; }
+
+/* Title: a contemporary stage moments before the show begins. */
+.title-screen { --title-ink:#111a2b; --title-cream:#fff4df; --title-coral:#f2a18a; --title-gold:#f4ca83; background:var(--title-ink); color:var(--title-cream); min-height:100%; }
+.title-art { position:absolute; inset:0; z-index:-2; background:center right / cover no-repeat url('/art/title-theater-opening-modern.webp'); }
+.title-screen::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,#0d1526ef 0%,#0d1526d9 27%,#0d152663 51%,transparent 73%); }
+.title-screen .title-content { width:min(490px,47%); min-width:0; margin:auto 0 auto clamp(28px,6vw,100px); padding:44px 0; animation:title-appear 650ms ease-out both; }
+.title-screen .route-kicker { display:flex; align-items:center; gap:10px; margin:0 0 21px; color:var(--title-gold); font-size:11px; font-weight:700; letter-spacing:.12em; }
+.title-screen .route-kicker span { display:block; width:26px; height:1px; background:currentColor; opacity:.65; }
+.title-screen .game-wordmark { display:flex; flex-direction:column; gap:0; line-height:.99; letter-spacing:.025em; text-shadow:0 3px 20px #03071155; }
+.title-screen .wordmark-top { font-size:clamp(60px,6.5vw,105px); color:var(--title-cream); }
+.title-screen .wordmark-bottom { font-size:clamp(64px,7vw,112px); color:var(--title-coral); }
+.title-screen .title-catch { margin:26px 0 8px; font-size:clamp(19px,2vw,26px); font-weight:800; letter-spacing:.08em; color:var(--title-cream); }
+.title-screen .title-rule { margin:0 0 30px; color:#e1d8d1; font-size:13px; line-height:1.75; }
+.title-screen .boarding-options { max-width:420px; gap:10px; }
+.title-screen .boarding-ticket { min-height:65px; padding:10px 16px; gap:13px; border-radius:8px; border:1px solid #e7dcc45c; background:#111a2bbf; color:var(--title-cream); box-shadow:none; transition:background-color 150ms,transform 150ms,border-color 150ms; }
+.title-screen .boarding-ticket.primary { background:var(--title-cream); border-color:var(--title-cream); color:var(--title-ink); box-shadow:0 4px 0 #ad8c5b; }
+.title-screen .boarding-ticket.primary:hover { background:#fff9ed; border-color:#fff9ed; transform:translateY(-2px); }
+.title-screen .boarding-ticket:not(.primary):hover { background:#223149e8; border-color:var(--title-gold); transform:translateY(-2px); }
+.title-screen .boarding-ticket:active { transform:translateY(2px); box-shadow:none; }
+.title-screen .boarding-ticket:focus-visible,.title-screen .title-help:focus-visible { outline:3px solid var(--title-gold); outline-offset:3px; }
+.title-screen .ticket-number { width:44px; height:auto; min-height:36px; padding-right:12px; border-color:#867e75; font-size:13px; font-weight:800; }
+.title-screen .local-ticket .ticket-number { border-color:#b7a98f; }
+.title-screen .ticket-main small,.title-screen .ticket-main>span { font-size:10px; }
+.title-screen .ticket-main strong { font-size:19px; line-height:1.2; }
+.title-screen .ticket-arrow { font-size:20px; }
+.title-screen .title-help { display:inline-flex; align-items:center; gap:10px; margin:21px 0 0; padding:4px 0; color:var(--title-cream); font-size:12px; text-decoration:none; }
+.title-screen .title-help span { margin:0; font-size:17px; }
+.title-screen .travel-help { max-height:min(42dvh,360px); overflow:auto; margin-top:12px; background:#172238f5; color:var(--title-cream); border-color:#8f9caa; box-shadow:0 12px 30px #0005; }
+.title-screen .travel-help button { color:var(--title-ink); background:var(--title-cream); }
+@keyframes title-appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:700px) {
+ .title-art { background-position:80% top; }
+ .title-screen::before { background:linear-gradient(180deg,#0d152622 0%,#0d152644 24%,#0d1526dd 44%,#0d1526 65%); }
+ .title-screen .title-content { width:min(420px,calc(100% - 36px)); margin:auto auto 0; padding:clamp(130px,30dvh,220px) 0 max(28px,env(safe-area-inset-bottom)); text-align:left; }
+ .title-screen .route-kicker { font-size:10px; margin-bottom:13px; }
+ .title-screen .game-wordmark { flex-direction:row; gap:.1em; align-items:baseline; }
+ .title-screen .wordmark-top,.title-screen .wordmark-bottom { font-size:clamp(39px,10.3vw,57px); }
+ .title-screen .title-catch { margin:17px 0 6px; font-size:20px; }
+ .title-screen .title-rule { font-size:11px; margin-bottom:18px; }
+ .title-screen .boarding-options { max-width:none; }
+ .title-screen .boarding-ticket { min-height:59px; }
+ .title-screen .title-help { margin-top:14px; }
+}
+@media(max-width:359px) {
+ .title-screen .route-kicker { gap:6px; font-size:9px; letter-spacing:0; }
+ .title-screen .route-kicker span { width:14px; flex-shrink:0; }
+ .title-screen .ticket-main strong { font-size:16px; white-space:nowrap; }
+}
+@media(max-height:540px) and (min-width:701px) {
+ .title-screen .title-content { width:min(420px,50%); margin-left:5%; padding:14px 0; }
+ .title-screen .route-kicker { margin-bottom:8px; font-size:10px; }
+ .title-screen .game-wordmark { flex-direction:row; gap:8px; align-items:baseline; }
+ .title-screen .wordmark-top,.title-screen .wordmark-bottom { font-size:clamp(40px,5vw,55px); }
+ .title-screen .title-catch { margin:11px 0 3px; font-size:17px; }
+ .title-screen .title-rule { margin-bottom:12px; font-size:10px; }
+ .title-screen .boarding-options { gap:7px; }
+ .title-screen .boarding-ticket { min-height:48px; padding:5px 11px; }
+ .title-screen .ticket-main strong { font-size:16px; }
+ .title-screen .title-help { margin-top:6px; }
+}
+
+/* The title stays at the entrance; the play choices sit at the foot of the stage. */
+.title-screen::before { background:linear-gradient(90deg,#0d1526e8 0%,#0d15269c 27%,transparent 58%),linear-gradient(0deg,#0d1526e8 0%,transparent 38%); }
+.title-screen .title-top { position:relative; z-index:1; width:min(520px,52%); margin:clamp(35px,6vh,78px) 0 0 clamp(26px,5vw,82px); animation:title-appear 650ms ease-out both; }
+.title-screen .title-top .game-wordmark { position:relative; display:flex; flex-direction:column; align-items:flex-start; isolation:isolate; line-height:.94; letter-spacing:-.065em; font-family:'BIZ UDPGothic','Yu Gothic','Meiryo',sans-serif; font-weight:900; transform:rotate(-2deg); filter:drop-shadow(0 10px 12px #05091188); }
+.title-screen .title-headline { display:flex; align-items:center; gap:12px; }
+.title-screen .title-dice-illustration { display:block; width:clamp(110px,12vw,155px); height:auto; flex:none; filter:drop-shadow(0 8px 16px #0008); }
+.title-screen .title-headline .game-wordmark { min-width:0; }
+.title-screen .title-top .wordmark-top,.title-screen .title-top .wordmark-bottom { position:relative; display:flex; width:max-content; white-space:nowrap; }
+.title-screen .title-top .wordmark-top { font-size:clamp(52px,5.5vw,80px); color:#fff5df; }
+.title-screen .title-top .wordmark-bottom { margin:.035em 0 0 .075em; font-size:clamp(56px,6vw,88px); color:#f2a18a; }
+.title-screen .title-top .wordmark-top>span,.title-screen .title-top .wordmark-bottom>span { display:inline-block; position:relative; -webkit-text-stroke:1px #172238; paint-order:stroke fill; }
+.title-screen .title-top .wordmark-top>span { text-shadow:1px 2px 0 #c9ac85,3px 5px 0 #243047,5px 7px 0 #0b1222; }
+.title-screen .title-top .wordmark-bottom>span { -webkit-text-stroke:1.5px #fff0d7; text-shadow:2px 2px 0 #b7625b,4px 5px 0 #26354a,6px 7px 0 #0b1222; }
+.title-screen .title-top .wordmark-bottom>span:first-child { transform:rotate(-3deg); }
+.title-screen .title-top .wordmark-bottom>span:nth-child(2) { transform:translateY(-.045em) rotate(2deg); }
+.title-screen .title-top .wordmark-bottom>span:last-child { transform:translateY(.015em) rotate(-2deg); }
+.title-screen .title-top .wordmark-bottom::after { content:''; position:absolute; left:.12em; right:-.03em; bottom:-.13em; height:.045em; background:linear-gradient(90deg,#f2a18a,#f4ca83 72%,transparent); transform:skewX(-22deg); box-shadow:0 2px 0 #172238; }
+.title-screen .title-top .title-catch { margin:16px 0 5px; font-size:22px; }
+.title-screen .title-top .title-rule { margin:0; font-size:12px; }
+.title-screen .title-menu { position:relative; z-index:1; width:min(760px,calc(100% - 40px)); margin:auto auto 0; padding:30px 0 max(25px,env(safe-area-inset-bottom)); text-align:center; }
+.title-screen .title-menu .boarding-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; gap:14px; }
+.title-screen .title-menu .boarding-ticket { width:100%; min-width:0; min-height:72px; }
+.title-screen .title-menu .ticket-main { min-width:0; }
+.title-screen .title-menu .title-help { margin:11px auto 0; }
+.title-screen .title-menu .travel-help { position:absolute; z-index:2; left:50%; bottom:calc(100% - 26px); width:min(520px,100%); max-height:min(48dvh,380px); margin:0; transform:translateX(-50%); }
+@media(max-width:700px) {
+ .title-screen::before { background:linear-gradient(180deg,#0d1526b5 0%,#0d152642 30%,#0d152635 50%,#0d1526e8 76%,#0d1526 100%); }
+ .title-screen .title-top { width:calc(100% - 36px); margin:70px 18px 0; }
+ .title-screen .title-headline { gap:6px; }
+ .title-screen .title-dice-illustration { width:clamp(90px,26vw,118px); }
+ .title-screen .title-top .wordmark-top,.title-screen .title-top .wordmark-bottom { font-size:clamp(40px,10vw,56px); }
+ .title-screen .title-top .title-catch { margin-top:12px; font-size:19px; }
+ .title-screen .title-top .title-rule { font-size:11px; }
+ .title-screen .title-menu { width:calc(100% - 36px); padding:24px 0 max(20px,env(safe-area-inset-bottom)); }
+ .title-screen .title-menu .boarding-options { grid-template-columns:1fr; gap:9px; }
+ .title-screen .title-menu .boarding-ticket { min-height:62px; }
+}
+@media(max-height:540px) and (min-width:701px) {
+ .title-screen .title-top { width:50%; margin:23px 0 0 5%; }
+ .title-screen .title-top .game-wordmark { flex-direction:row; align-items:baseline; gap:7px; }
+ .title-screen .title-dice-illustration { width:70px; }
+ .title-screen .title-top .wordmark-top,.title-screen .title-top .wordmark-bottom { font-size:clamp(37px,4.6vw,55px); }
+ .title-screen .title-top .title-catch { margin-top:8px; font-size:16px; }
+ .title-screen .title-top .title-rule { font-size:10px; }
+ .title-screen .title-menu { padding-bottom:12px; }
+ .title-screen .title-menu .boarding-ticket { min-height:50px; }
+}
