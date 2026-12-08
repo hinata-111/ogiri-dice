@@ -9,7 +9,7 @@ class FakeAudioContext {
   createBufferSource(){const source={stopped:false,stop(){this.stopped=true;},disconnect:vi.fn(),connect:vi.fn(),start:vi.fn()};sources.push(source);return source;}
   async resume(){this.state='running';} async suspend(){this.state='suspended';} async close(){this.state='closed';}
 }
-beforeEach(()=>{vi.useFakeTimers();sources.length=0;vi.stubGlobal('AudioContext',FakeAudioContext)});
+beforeEach(()=>{vi.useFakeTimers();sources.length=0;vi.stubGlobal('AudioContext',FakeAudioContext);vi.stubGlobal('Audio',undefined)});
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals()});
 it('cancels scheduled fanfare notes on return to the menu',async()=>{
   const audio=new AudioEngine();audio.setScene('board');await audio.unlock();
